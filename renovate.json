@@ -22,6 +22,19 @@
     {
       "matchPackageNames": ["linkerd/linkerd2"],
       "extractVersion": "^stable-(?<version>.*)$"
+    },
+    {
+      "description": "Automerge minor and patch updates, except for the AUR packages",
+      "matchFileNames": ["!**/PKGBUILD"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "minimumReleaseAge": "7 days",
+      "automerge": true
+    },
+    {
+      "description": "Automerge the Arch Linux image without minimumReleaseAge, which would hold back unversioned tags like base-devel forever",
+      "matchPackageNames": ["docker.io/library/archlinux"],
+      "matchUpdateTypes": ["digest"],
+      "automerge": true
     }
   ]
 }

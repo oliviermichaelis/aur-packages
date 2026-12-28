@@ -3,19 +3,23 @@
   "extends": ["config:recommended"],
   "customManagers": [
     {
+      "description": "Reset pkgrel to 1 on version updates, which requires pkgrel to be on the line after pkgver",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)PKGBUILD$/"],
       "matchStrings": [
-        "pkgver=(?<currentValue>.*) # renovate: datasource=(?<datasource>.*) depName=(?<depName>\\S*)\\n"
+        "pkgver=(?<currentValue>.*) # renovate: datasource=(?<datasource>.*) depName=(?<depName>\\S*)\\npkgrel=\\S+"
       ],
+      "autoReplaceStringTemplate": "pkgver={{{newValue}}} # renovate: datasource={{{datasource}}} depName={{{depName}}}\npkgrel=1",
       "extractVersionTemplate": "^v?(?<version>.*)$"
     },
     {
+      "description": "Same as above, but for packages that keep the v prefix in pkgver",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)PKGBUILD$/"],
       "matchStrings": [
-        "pkgver=(?<currentValue>.*) # renovate: datasource=(?<datasource>.*) depName=(?<depName>\\S*) vPrefix=true"
-      ]
+        "pkgver=(?<currentValue>.*) # renovate: datasource=(?<datasource>.*) depName=(?<depName>\\S*) vPrefix=true\\npkgrel=\\S+"
+      ],
+      "autoReplaceStringTemplate": "pkgver={{{newValue}}} # renovate: datasource={{{datasource}}} depName={{{depName}}} vPrefix=true\npkgrel=1"
     }
   ],
   "packageRules": [

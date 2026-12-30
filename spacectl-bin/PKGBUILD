@@ -14,8 +14,8 @@ options=('!strip' '!debug')
 source_x86_64=("spacectl-${pkgver}-x86_64.zip::https://github.com/spacelift-io/spacectl/releases/download/v${pkgver}/spacectl_${pkgver}_linux_amd64.zip")
 source_aarch64=("spacectl-${pkgver}-aarch64.zip::https://github.com/spacelift-io/spacectl/releases/download/v${pkgver}/spacectl_${pkgver}_linux_arm64.zip")
 
-sha256sums_x86_64=('f7ea11044bdaf06ec9c760003e002aad2635749bf1f488f6204dc3d83d3aaf82')
-sha256sums_aarch64=('cd477088c4ad257f290351f081f4eebd8baa8c577cdd540e8ab874221aa802bc')
+sha256sums_x86_64=('d74ff620288b6a4d3dd6ba10aa7465611f10cbc1a84a7e5abcb863d500dd1266')
+sha256sums_aarch64=('302841b13d7f59b3f626e9d19fe00beb4a25ea2d4aa1ee50df46b8e15af8223a')
 
 package() {
   install -Dm755 spacectl -t "${pkgdir}/usr/bin/"
